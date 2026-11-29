@@ -1,6 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./weather.css";
 import ErrorMessage from "./ErrorMessage";
+import SearchHistory from "./SearchHistory.jsx";
 
 // Import icons
 import clear_icon from "../assets/clear.png";
@@ -16,6 +17,13 @@ const Weather = () => {
   const cityInputRef = useRef(null);
   const [weatherData, setWeatherData] = useState(null);
   const [error,setError] = useState("");
+  const [searchHistory, setSearchHistory] = useState(
+    () => {
+      const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
+
+      return getSearchHistory ? JSON.parse(getSearchHistory) : [];   // 검색 기록이 있으면 데이터를 배열로 변환, 없으면 빈 배열 사용
+    }
+  );
 
   const api_key = `${import.meta.env.VITE_API_KEY}`; // Replace with your API key
 
@@ -47,8 +55,11 @@ const Weather = () => {
     return weatherIcons[iconCode] || clear_icon;
   };
 
-  const handleSearch = async () => {
-    const city = cityInputRef.current.value.trim();
+  const handleSearch = async (clicked_city = null) => {
+    let city;
+
+    if (typeof clicked_city === "string") city = clicked_city;    // 검색 기록에서 도시를 클릭했을 경우
+    else city = cityInputRef.current.value.trim();   // 검색창에 직접 도시를 입력했을 경우
 
     if (!city) {
       alert("Enter city name");
@@ -64,6 +75,11 @@ const Weather = () => {
       if (data.cod === 200) {
         setWeatherData(data);
         setError("");
+        setSearchHistory(
+          prev => [
+            data.name, ...prev.filter(getSearchHistory => getSearchHistory.toLowerCase() !== data.name.toLowerCase())
+          ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
+        );
       } else {
         setWeatherData(null);
         setError(data.cod);
@@ -74,56 +90,78 @@ const Weather = () => {
     }
   };
 
+  // 검색 기록 삭제
+  const handleClearHistory = () => {
+    setSearchHistory([]);
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       handleSearch();
     }
   };
 
+  // 검색 기록이 변경되면 Effect가 실행되도록 하여 localStorage의 내용을 업데이트
+  useEffect(
+    () => {
+      localStorage.setItem("searchHistory", JSON.stringify(searchHistory));
+    }, [searchHistory]
+  );
+
   return (
-    <div className="weather">
-      <div className="search-bar">
-        <input
-          ref={cityInputRef}
-          type="text"
-          placeholder="Search"
-          onKeyDown={handleKeyDown}
-        />
-        <img
-          src={search_icon}
-          alt="search"
-          onClick={handleSearch}
-          style={{ cursor: "pointer" }}
-        />
-      </div>
-      <ErrorMessage error = {error}></ErrorMessage>
-      {weatherData && (
-        <>
-          <img
-            src={getWeatherIcon()}
-            alt="weather icon"
-            className="weather-icon"
+    <div className="weather-container">
+      <div className="weather">
+        <div className="search-bar">
+          <input
+            ref={cityInputRef}
+            type="text"
+            placeholder="Search"
+            onKeyDown={handleKeyDown}
           />
-          <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
-          <p className="city">{weatherData.name}</p>
-          <div className="details">
-            <div className="col">
-              <img src={humidity_icon} alt="humidity" />
-              <div>
-                <p>{weatherData.main.humidity}%</p>
-                <p>Humidity</p>
+          <img
+            src={search_icon}
+            alt="search"
+            onClick={handleSearch}
+            style={{ cursor: "pointer" }}
+          />
+        </div>
+        <ErrorMessage error={error}></ErrorMessage>
+
+        {weatherData && (
+          <>
+            <img
+              src={getWeatherIcon()}
+              alt="weather icon"
+              className="weather-icon"
+            />
+            <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
+            <p className="city">{weatherData.name}</p>
+            <div className="details">
+              <div className="col">
+                <img src={humidity_icon} alt="humidity" />
+                <div>
+                  <p>{weatherData.main.humidity}%</p>
+                  <p>Humidity</p>
+                </div>
+              </div>
+              <div className="col">
+                <img src={wind_icon} alt="wind" />
+                <div>
+                  <p>{Math.round(weatherData.wind.speed)} km/h</p>
+                  <p>Wind Speed</p>
+                </div>
               </div>
             </div>
-            <div className="col">
-              <img src={wind_icon} alt="wind" />
-              <div>
-                <p>{Math.round(weatherData.wind.speed)} km/h</p>
-                <p>Wind Speed</p>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
+      
+      {/* 검색 기록 표시 */}
+      <SearchHistory
+        searchHistory={searchHistory} 
+        onSearch={handleSearch}
+        onClear={handleClearHistory}
+      />
     </div>
   );
 };
