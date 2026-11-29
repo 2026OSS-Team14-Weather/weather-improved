@@ -1,0 +1,30 @@
+.error-box {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+.error-icon {
+    font-size : 50px;
+}
+
+.error-title {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color : lightgray;
+}
+
+.error-desc {
+    margin-top: 8px;
+    font-size: 16px;
+    color : lightgray;
+  }
+  
+  .error-plus {
+    margin-top: 14px;
+    font-size: 16px;
+    color : lightgray;
+  }

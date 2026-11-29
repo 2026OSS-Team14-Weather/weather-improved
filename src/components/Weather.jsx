@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./weather.css";
+import ErrorMessage from "./ErrorMessage";
 import SearchHistory from "./SearchHistory.jsx";
 
 // Import icons
@@ -15,6 +16,7 @@ import wind_icon from "../assets/wind.png";
 const Weather = () => {
   const cityInputRef = useRef(null);
   const [weatherData, setWeatherData] = useState(null);
+  const [error,setError] = useState("");
   const [searchHistory, setSearchHistory] = useState(
     () => {
       const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
@@ -70,21 +72,21 @@ const Weather = () => {
       const data = await res.json();
       console.log(data);
 
-      if (data.cod === "404") {
-        alert("City not found");
+      if (data.cod === 200) {
+        setWeatherData(data);
+        setError("");
+        setSearchHistory(
+          prev => [
+            data.name, ...prev.filter(getSearchHistory => getSearchHistory.toLowerCase() !== data.name.toLowerCase())
+          ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
+        );
+      } else {
         setWeatherData(null);
-        return;
+        setError(data.cod);
       }
-
-      setWeatherData(data);
-      setSearchHistory(
-        prev => [
-          data.name, ...prev.filter(getSearchHistory => getSearchHistory.toLowerCase() !== data.name.toLowerCase())
-        ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
-      );
-
     } catch (err) {
-      alert("Error fetching weather data");
+      setWeatherData(null);
+      setError("연결 오류");
     }
   };
 
@@ -123,6 +125,7 @@ const Weather = () => {
             style={{ cursor: "pointer" }}
           />
         </div>
+        <ErrorMessage error={error}></ErrorMessage>
 
         {weatherData && (
           <>
