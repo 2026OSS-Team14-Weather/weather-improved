@@ -135,6 +135,17 @@ const Weather = () => {
 
       <ErrorMessage error={error}></ErrorMessage>
 
+      {!weatherData && !error && (
+        <div className = "first-title">
+          <img className="weather-icon" src={weatherIcons["01d"]}/>
+          <img className="weather-icon" src={weatherIcons["03d"]}/>
+          <img className="weather-icon" src={weatherIcons["09d"]}/>
+          <img className="weather-icon" src={weatherIcons["50d"]}/>
+          <p>어느 도시의 날씨가 궁금하세요?</p>
+          <p className = "first-desc">도시 이름을 입력하면 현재 날씨와 5일 예보를 보여 드려요.</p>
+        </div>
+      )}
+
       {weatherData && (
         <div className="weather-container">
           <div className="weather">
