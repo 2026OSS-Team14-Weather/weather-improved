@@ -110,64 +110,67 @@ const Weather = () => {
   );
 
   return (
-    <div className="weather-container">
-      <div className="weather">
+    <div className = "weather-page">
+      <div className = "top-bar">
         <div className="search-bar">
-          <input
-            ref={cityInputRef}
-            type="text"
-            placeholder="Search"
-            onKeyDown={handleKeyDown}
-          />
-          <img
-            src={search_icon}
-            alt="search"
-            onClick={handleSearch}
-            style={{ cursor: "pointer" }}
+            <input
+              ref={cityInputRef}
+              type="text"
+              placeholder="Search"
+              onKeyDown={handleKeyDown}
+            />
+            <img
+              src={search_icon}
+              alt="search"
+              onClick={handleSearch}
+              style={{ cursor: "pointer" }}
+            />
+            <SearchHistory
+            searchHistory={searchHistory} 
+            onSearch={handleSearch}
+            onClear={handleClearHistory}
           />
         </div>
-        <ErrorMessage error={error}></ErrorMessage>
+      </div>
 
-        {weatherData && (
-          <div className = "weather-body">
-            <div className = "weather-main">
-              <img
-                src={getWeatherIcon()}
-                alt="weather icon"
-                className="weather-icon"
-              />
-              <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
-              <p className="city">{weatherData.name}</p>
-              <div className="details">
-                <div className="col">
-                  <img src={humidity_icon} alt="humidity" />
-                  <div>
-                    <p>{weatherData.main.humidity}%</p>
-                    <p>Humidity</p>
+      <ErrorMessage error={error}></ErrorMessage>
+
+      {weatherData && (
+        <div className="weather-container">
+          <div className="weather">
+            <div className = "weather-body">
+              <div className = "weather-main">
+                <img
+                  src={getWeatherIcon()}
+                  alt="weather icon"
+                  className="weather-icon"
+                />
+                <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
+                <p className="city">{weatherData.name}</p>
+                <div className="details">
+                  <div className="col">
+                    <img src={humidity_icon} alt="humidity" />
+                    <div>
+                      <p>{weatherData.main.humidity}%</p>
+                      <p>Humidity</p>
+                    </div>
                   </div>
-                </div>
-                <div className="col">
-                  <img src={wind_icon} alt="wind" />
-                  <div>
-                    <p>{Math.round(weatherData.wind.speed)} km/h</p>
-                    <p>Wind Speed</p>
+                  <div className="col">
+                    <img src={wind_icon} alt="wind" />
+                    <div>
+                      <p>{Math.round(weatherData.wind.speed)} km/h</p>
+                      <p>Wind Speed</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className = "weather-side">
-              <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main}/>
+              <div className = "weather-side">
+                <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main}/>
+              </div>
             </div>
           </div>
-        )}
-      </div>
-      
-      {/* 검색 기록 표시 */}
-      <SearchHistory
-        searchHistory={searchHistory} 
-        onSearch={handleSearch}
-        onClear={handleClearHistory}
-      />
+        </div>
+      )}
     </div>
   );
 };

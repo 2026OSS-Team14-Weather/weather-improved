@@ -21,6 +21,8 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
+  padding : 20px;
+  margin-top : 20px;
 }
 
 .search-bar input {
@@ -80,4 +82,55 @@
   color: #fff;
   margin: 0;
   font-size: 16px;
+}
+
+.weather-body {
+  display : flex;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.weather-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right : 2px dashed #25274d;
+  padding : 10px;
+}
+
+.weather-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding : 10px;
+}
+
+.weather-page {
+  width: 100%;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height : 70px;
+  background-color: #2b2e5a;
+}
+
+.first-title {
+  color : white;
+  text-align: center;
+  font-size: 30px;
+}
+
+.first-desc {
+  font-size : 13px;
+  color : lightgrey;
 }
