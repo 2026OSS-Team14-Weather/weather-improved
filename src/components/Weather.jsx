@@ -3,6 +3,7 @@ import "./weather.css";
 import ErrorMessage from "./ErrorMessage";
 import SearchHistory from "./SearchHistory.jsx";
 import WeatherComment from "./WeatherComment.jsx";
+import WeatherExtra from "./WeatherExtra.jsx";
 
 // Import icons
 import clear_icon from "../assets/clear.png";
@@ -147,39 +148,38 @@ const Weather = () => {
       )}
 
       {weatherData && (
-        <div className="weather-container">
-          <div className="weather">
-            <div className = "weather-body">
-              <div className = "weather-main">
-                <img
-                  src={getWeatherIcon()}
-                  alt="weather icon"
-                  className="weather-icon"
-                />
-                <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
-                <p className="city">{weatherData.name}</p>
-                <div className="details">
-                  <div className="col">
-                    <img src={humidity_icon} alt="humidity" />
-                    <div>
-                      <p>{weatherData.main.humidity}%</p>
-                      <p>Humidity</p>
-                    </div>
+        <div className = "weather">
+          <div className = "weather-body">
+            <div className = "weather-main">
+              <img
+                src={getWeatherIcon()}
+                alt="weather icon"
+                className="weather-icon"
+              />
+              <div className="details">
+                <div className="col">
+                  <img src={humidity_icon} alt="humidity" />
+                  <div>
+                    <p>{weatherData.main.humidity}%</p>
+                    <p>Humidity</p>
                   </div>
-                  <div className="col">
-                    <img src={wind_icon} alt="wind" />
-                    <div>
-                      <p>{Math.round(weatherData.wind.speed)} km/h</p>
-                      <p>Wind Speed</p>
-                    </div>
+                </div>
+                <div className="col">
+                  <img src={wind_icon} alt="wind" />
+                  <div>
+                    <p>{Math.round(weatherData.wind.speed)} km/h</p>
+                    <p>Wind Speed</p>
                   </div>
                 </div>
               </div>
-              <div className = "weather-side">
-                <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main}/>
-              </div>
+            </div>
+            <div className = "weather-side">
+              <p className="city">{weatherData.name}, {weatherData.sys.country}</p>  
+              <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
+              <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main}/>
             </div>
           </div>
+          <WeatherExtra sunrise={weatherData.sys.sunrise} sunset={weatherData.sys.sunset} pressure={weatherData.main.pressure} timezone={weatherData.timezone}/>
         </div>
       )}
     </div>

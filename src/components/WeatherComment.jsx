@@ -15,5 +15,8 @@ export default function WeatherComment({feelsLike, main}) {
     if(main === "Rain") extra = "비가 올 수 있으니 우산도 챙기세요~";
     else if (main === "Snow") extra = "눈길에 미끄러지지 않게 조심하세요~";
 
-    return <div className = "weather-comment">{advice}{extra}</div>;
+    return <div className = "weather-comment">
+        <p className = "comment-title">🥼오늘의 옷차림</p>
+        {advice}{extra}
+        </div>;
 }   
