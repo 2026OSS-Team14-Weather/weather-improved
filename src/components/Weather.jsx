@@ -50,6 +50,17 @@ const Weather = () => {
     "50n": cloud_icon,
   };
 
+  const backgroundColor = {
+    Clear: "clear",
+    Clouds: "clouds",
+    Rain: "rain",
+    Drizzle: "rain",
+    Thunderstorm: "rain",
+    Snow: "snow",
+  };
+
+  const mainColor = backgroundColor[weatherData?.weather[0].main] || "default";
+
   // Derive icon from weather data
   const getWeatherIcon = () => {
     if (!weatherData) return clear_icon;
@@ -111,25 +122,26 @@ const Weather = () => {
   );
 
   return (
-    <div className = "weather-page">
+    <div className = {`weather-page backColor-${mainColor}`}>
       <div className = "top-bar">
         <div className="search-bar">
-            <input
-              ref={cityInputRef}
-              type="text"
-              placeholder="Search"
-              onKeyDown={handleKeyDown}
-            />
-            <img
-              src={search_icon}
-              alt="search"
-              onClick={handleSearch}
-              style={{ cursor: "pointer" }}
-            />
-            <SearchHistory
-            searchHistory={searchHistory} 
-            onSearch={handleSearch}
-            onClear={handleClearHistory}
+          <h1 className="name">Weather App</h1>
+          <input
+            ref={cityInputRef}
+            type="text"
+            placeholder="Search"
+            onKeyDown={handleKeyDown}
+          />
+          <img
+            src={search_icon}
+            alt="search"
+            onClick={handleSearch}
+            style={{ cursor: "pointer" }}
+          />
+          <SearchHistory
+          searchHistory={searchHistory} 
+          onSearch={handleSearch}
+          onClear={handleClearHistory}
           />
         </div>
       </div>

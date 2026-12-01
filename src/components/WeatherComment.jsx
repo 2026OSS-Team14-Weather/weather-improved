@@ -17,6 +17,6 @@ export default function WeatherComment({feelsLike, main}) {
 
     return <div className = "weather-comment">
         <p className = "comment-title">🥼오늘의 옷차림</p>
-        {advice}{extra}
+        {advice} {extra}
         </div>;
 }   
