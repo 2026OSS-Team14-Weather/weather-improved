@@ -4,6 +4,7 @@ import ErrorMessage from "./ErrorMessage";
 import SearchHistory from "./SearchHistory.jsx";
 import WeatherComment from "./WeatherComment.jsx";
 import WeatherExtra from "./WeatherExtra.jsx";
+import Forecast from "./Forecast";
 
 // Import icons
 import clear_icon from "../assets/clear.png";
@@ -18,7 +19,8 @@ import wind_icon from "../assets/wind.png";
 const Weather = () => {
   const cityInputRef = useRef(null);
   const [weatherData, setWeatherData] = useState(null);
-  const [error,setError] = useState("");
+  const [forecastData, setForecastData] = useState(null);
+  const [error, setError] = useState("");
   const [searchHistory, setSearchHistory] = useState(
     () => {
       const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
@@ -88,17 +90,34 @@ const Weather = () => {
       if (data.cod === 200) {
         setWeatherData(data);
         setError("");
+
+        // 5일 예보 API 요청
+        const forecast_url = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&appid=${api_key}`;
+        const forecast_res = await fetch(forecast_url);
+        const forecast_data = await forecast_res.json();
+
+        console.log("5일 예보 데이터:", forecast_data);
+
+        if (forecast_res.ok) setForecastData(forecast_data);
+        else {
+          setForecastData(null);
+          console.log("5일 예보 요청 실패", forecast_data);
+        }
+
         setSearchHistory(
           prev => [
             data.name, ...prev.filter(getSearchHistory => getSearchHistory.toLowerCase() !== data.name.toLowerCase())
           ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
         );
-      } else {
+      }
+      else {
         setWeatherData(null);
+        setForecastData(null);
         setError(data.cod);
       }
     } catch (err) {
       setWeatherData(null);
+      setForecastData(null);
       setError("연결 오류");
     }
   };
@@ -121,9 +140,9 @@ const Weather = () => {
     }, [searchHistory]
   );
 
-  return (
-    <div className = {`weather-page backColor-${mainColor}`}>
-      <div className = "top-bar">
+  return (  
+    <div className={`weather-page backColor-${mainColor}`}>
+      <div className="top-bar">
         <div className="search-bar">
           <h1 className="name">Weather App</h1>
           <input
@@ -139,9 +158,9 @@ const Weather = () => {
             style={{ cursor: "pointer" }}
           />
           <SearchHistory
-          searchHistory={searchHistory} 
-          onSearch={handleSearch}
-          onClear={handleClearHistory}
+            searchHistory={searchHistory}
+            onSearch={handleSearch}
+            onClear={handleClearHistory}
           />
         </div>
       </div>
@@ -149,20 +168,20 @@ const Weather = () => {
       <ErrorMessage error={error}></ErrorMessage>
 
       {!weatherData && !error && (
-        <div className = "first-title">
-          <img className="weather-icon" src={weatherIcons["01d"]}/>
-          <img className="weather-icon" src={weatherIcons["03d"]}/>
-          <img className="weather-icon" src={weatherIcons["09d"]}/>
-          <img className="weather-icon" src={weatherIcons["50d"]}/>
+        <div className="first-title">
+          <img className="weather-icon" src={weatherIcons["01d"]} />
+          <img className="weather-icon" src={weatherIcons["03d"]} />
+          <img className="weather-icon" src={weatherIcons["09d"]} />
+          <img className="weather-icon" src={weatherIcons["50d"]} />
           <p>어느 도시의 날씨가 궁금하세요?</p>
-          <p className = "first-desc">도시 이름을 입력하면 현재 날씨와 5일 예보를 보여 드려요.</p>
+          <p className="first-desc">도시 이름을 입력하면 현재 날씨와 5일 예보를 보여 드려요.</p>
         </div>
       )}
 
       {weatherData && (
-        <div className = "weather">
-          <div className = "weather-body">
-            <div className = "weather-main">
+        <div className="weather">
+          <div className="weather-body">
+            <div className="weather-main">
               <img
                 src={getWeatherIcon()}
                 alt="weather icon"
@@ -173,25 +192,26 @@ const Weather = () => {
                   <img src={humidity_icon} alt="humidity" />
                   <div>
                     <p>{weatherData.main.humidity}%</p>
-                    <p>Humidity</p>
+                    <p>습도</p>
                   </div>
                 </div>
                 <div className="col">
                   <img src={wind_icon} alt="wind" />
                   <div>
                     <p>{Math.round(weatherData.wind.speed)} km/h</p>
-                    <p>Wind Speed</p>
+                    <p>풍속</p>
                   </div>
                 </div>
               </div>
             </div>
-            <div className = "weather-side">
-              <p className="city">{weatherData.name}, {weatherData.sys.country}</p>  
+            <div className="weather-side">
+              <p className="city">{weatherData.name}, {weatherData.sys.country}</p>
               <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
-              <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main}/>
+              <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
             </div>
           </div>
-          <WeatherExtra sunrise={weatherData.sys.sunrise} sunset={weatherData.sys.sunset} pressure={weatherData.main.pressure} timezone={weatherData.timezone}/>
+          <WeatherExtra sunrise={weatherData.sys.sunrise} sunset={weatherData.sys.sunset} pressure={weatherData.main.pressure} timezone={weatherData.timezone} />
+          {forecastData && <Forecast forecastData={forecastData} />}
         </div>
       )}
     </div>

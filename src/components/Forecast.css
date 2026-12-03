@@ -1,0 +1,68 @@
+.forecast {
+  width: 100%;
+  padding: 50px 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.forecast h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.forecast-subtitle {
+  font-size: 16px;
+  margin-bottom: 35px;
+  opacity: 0.7;
+}
+
+.forecast-cards {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.forecast-card {
+  width: 150px;
+  padding: 25px 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+.forecast-day {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.forecast-date {
+  font-size: 14px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.forecast-icon {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.forecast-description {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.forecast-max {
+  font-size: 17px;
+  font-weight: bold;
+  color: #e46b33;
+}
+
+.forecast-min {
+  font-size: 15px;
+  color: #5688bd;
+  margin-top: 8px;
+}
