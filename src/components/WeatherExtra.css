@@ -1,0 +1,10 @@
+.weather-bottom {
+    display : flex;
+    padding : 10px;
+    border-radius: 10px;
+    width : 100%;
+    background : white;
+    gap : 30px;
+    margin-top : 80px;
+    justify-content: center;
+}
