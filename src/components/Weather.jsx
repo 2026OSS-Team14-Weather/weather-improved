@@ -81,7 +81,7 @@ const Weather = () => {
       return;
     }
 
-    try {
+    try {   // 현재 날씨 API 요청
       const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${api_key}`;
       const res = await fetch(url);
       const data = await res.json();
