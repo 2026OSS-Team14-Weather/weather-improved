@@ -5,7 +5,18 @@
   align-items: center;
 }
 
-.top-bar input {
+.search-bar {
+  display: grid;
+  grid-template-columns: max-content 300px 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+.search-bar input {
   height: 40px;
   border: none;
   outline: none;
@@ -46,17 +57,17 @@
   gap: 32px;
 }
 
-.detail-item {
+.weather-detail-col {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.detail-item img {
+.weather-detail-col img {
   width: 36px;
 }
 
-.detail-item p {
+.weather-detail-col p {
   color: #fff;
   margin: 0;
   font-size: 16px;
@@ -98,7 +109,13 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding: 8px 12px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  height: 70px;
   background-color: rgba(14, 25, 46, 0.452);
 }
 

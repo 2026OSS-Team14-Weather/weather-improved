@@ -1,5 +1,8 @@
 .search-history {
+  min-width: 0;
   text-align: center;
+  white-space: nowrap;
+  overflow-x: auto;
 }
 
 .search-history p {
@@ -8,16 +11,7 @@
 }
 
 .search-history button {
-  margin-right: 10px;
+  margin-right: 6px;
   padding: 4px 8px;
-  border-radius: 8px;
-  width: fit-content;
-}
-
-.search-history button:hover {
-  background-color: rgb(164, 166, 165);
-}
-
-.clear_btn:hover {
-  background-color: rgb(228, 72, 72) !important;
+  font-size: 14px;
 }

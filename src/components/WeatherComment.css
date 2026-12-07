@@ -1,13 +1,17 @@
 .weather-comment {
-    padding: 12px 16px;
-    border-radius: 8px;
-    background: white;
-    color: black;
-    font-size: 16px;
-    border-left : 5px solid goldenrod;
-  }
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: white;
+  color: black;
+  font-size: 16px;
+  border-left: 5px solid goldenrod;
+}
 
-  .comment-title {
-    color : goldenrod;
-    font-size : 12px;
-  }
+.comment-title {
+  color: goldenrod;
+  font-size: 12px;
+}
+
+.weather-bottom p {
+  margin: 0;
+}
