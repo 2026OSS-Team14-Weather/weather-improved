@@ -81,7 +81,7 @@ const Weather = () => {
       return;
     }
 
-    try {
+    try {   // 현재 날씨 API 요청
       const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${api_key}`;
       const res = await fetch(url);
       const data = await res.json();
@@ -188,14 +188,14 @@ const Weather = () => {
                 className="weather-icon"
               />
               <div className="details">
-                <div className="col">
+                <div className="weather-detail-col">
                   <img src={humidity_icon} alt="humidity" />
                   <div>
                     <p>{weatherData.main.humidity}%</p>
                     <p>습도</p>
                   </div>
                 </div>
-                <div className="col">
+                <div className="weather-detail-col">
                   <img src={wind_icon} alt="wind" />
                   <div>
                     <p>{Math.round(weatherData.wind.speed)} km/h</p>
