@@ -52,19 +52,16 @@ const Weather = () => {
     "50n": cloud_icon,
   };
 
-const backgroundColor = {
-  "01": "clear",
-  "02": "clouds",
-  "03": "clouds",
-  "04": "clouds",
-  "09": "rain",
-  "10": "rain",
-  "11": "rain",
-  "13": "snow",
-  "50": "clouds",
-};
+  const backgroundColor = {
+    Clear: "clear",
+    Clouds: "clouds",
+    Rain: "rain",
+    Drizzle: "rain",
+    Thunderstorm: "rain",
+    Snow: "snow",
+  };
 
-  const mainColor = backgroundColor[weatherData?.weather[0].icon.slice(0,2)] || "default";
+  const mainColor = backgroundColor[weatherData?.weather[0].main] || "default";
 
   // Derive icon from weather data
   const getWeatherIcon = () => {
@@ -146,31 +143,25 @@ const backgroundColor = {
   return (  
     <div className={`weather-page backColor-${mainColor}`}>
       <div className="top-bar">
-        <div className="row g-2 align-items-center justify-content-center">
-          <div className="col-auto">
-            <h1 className="name">Weather App</h1>
-          </div>
-          <div className="col-auto d-flex align-items-center gap-2">
-            <input
-              ref={cityInputRef}
-              type="text"
-              placeholder="Search"
-              onKeyDown={handleKeyDown}
-            />
-            <img
-              src={search_icon}
-              alt="search"
-              onClick={handleSearch}
-              style={{ cursor: "pointer" }}
-            />
-          </div>
-          <div className="col-12 col-lg-auto">
-            <SearchHistory
-              searchHistory={searchHistory}
-              onSearch={handleSearch}
-              onClear={handleClearHistory}
-            />
-          </div>
+        <div className="search-bar">
+          <h1 className="name">Weather App</h1>
+          <input
+            ref={cityInputRef}
+            type="text"
+            placeholder="Search"
+            onKeyDown={handleKeyDown}
+          />
+          <img
+            src={search_icon}
+            alt="search"
+            onClick={handleSearch}
+            style={{ cursor: "pointer" }}
+          />
+          <SearchHistory
+            searchHistory={searchHistory}
+            onSearch={handleSearch}
+            onClear={handleClearHistory}
+          />
         </div>
       </div>
 
@@ -178,10 +169,10 @@ const backgroundColor = {
 
       {!weatherData && !error && (
         <div className="first-title">
-          <img className="first-icon" src={weatherIcons["01d"]} />
-          <img className="first-icon" src={weatherIcons["03d"]} />
-          <img className="first-icon" src={weatherIcons["09d"]} />
-          <img className="first-icon" src={weatherIcons["50d"]} />
+          <img className="weather-icon" src={weatherIcons["01d"]} />
+          <img className="weather-icon" src={weatherIcons["03d"]} />
+          <img className="weather-icon" src={weatherIcons["09d"]} />
+          <img className="weather-icon" src={weatherIcons["50d"]} />
           <p>어느 도시의 날씨가 궁금하세요?</p>
           <p className="first-desc">도시 이름을 입력하면 현재 날씨와 5일 예보를 보여 드려요.</p>
         </div>
@@ -189,8 +180,8 @@ const backgroundColor = {
 
       {weatherData && (
         <div className="weather">
-          <div className="weather-body row g-4 w-100">
-            <div className="weather-main col-12 col-md-6">
+          <div className="weather-body">
+            <div className="weather-main">
               <img
                 src={getWeatherIcon()}
                 alt="weather icon"
@@ -213,7 +204,7 @@ const backgroundColor = {
                 </div>
               </div>
             </div>
-            <div className="weather-side col-12 col-md-6">
+            <div className="weather-side">
               <p className="city">{weatherData.name}, {weatherData.sys.country}</p>
               <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
               <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
