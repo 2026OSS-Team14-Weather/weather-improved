@@ -53,15 +53,18 @@ const Weather = () => {
   };
 
   const backgroundColor = {
-    Clear: "clear",
-    Clouds: "clouds",
-    Rain: "rain",
-    Drizzle: "rain",
-    Thunderstorm: "rain",
-    Snow: "snow",
+    "01": "clear",
+    "02": "clouds",
+    "03": "clouds",
+    "04": "clouds",
+    "09": "rain",
+    "10": "rain",
+    "11": "rain",
+    "13": "snow",
+    "50": "clouds",
   };
 
-  const mainColor = backgroundColor[weatherData?.weather[0].main] || "default";
+  const mainColor = backgroundColor[weatherData?.weather[0].icon.slice(0, 2)] || "default";
 
   // Derive icon from weather data
   const getWeatherIcon = () => {
@@ -140,7 +143,7 @@ const Weather = () => {
     }, [searchHistory]
   );
 
-  return (  
+  return (
     <div className={`weather-page backColor-${mainColor}`}>
       <div className="top-bar">
         <div className="search-bar">
@@ -169,10 +172,10 @@ const Weather = () => {
 
       {!weatherData && !error && (
         <div className="first-title">
-          <img className="weather-icon" src={weatherIcons["01d"]} />
-          <img className="weather-icon" src={weatherIcons["03d"]} />
-          <img className="weather-icon" src={weatherIcons["09d"]} />
-          <img className="weather-icon" src={weatherIcons["50d"]} />
+          <img className="first-icon" src={weatherIcons["01d"]} />
+          <img className="first-icon" src={weatherIcons["03d"]} />
+          <img className="first-icon" src={weatherIcons["09d"]} />
+          <img className="first-icon" src={weatherIcons["50d"]} />
           <p>어느 도시의 날씨가 궁금하세요?</p>
           <p className="first-desc">도시 이름을 입력하면 현재 날씨와 5일 예보를 보여 드려요.</p>
         </div>

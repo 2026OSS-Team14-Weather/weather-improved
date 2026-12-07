@@ -3,17 +3,12 @@
   padding: 50px 20px;
   text-align: center;
   box-sizing: border-box;
+  color: white;
 }
 
 .forecast h2 {
   font-size: 30px;
-  margin-bottom: 8px;
-}
-
-.forecast-subtitle {
-  font-size: 16px;
-  margin-bottom: 35px;
-  opacity: 0.7;
+  margin-bottom: 15px;
 }
 
 .forecast-cards {
@@ -26,7 +21,7 @@
 .forecast-card {
   width: 150px;
   padding: 25px 15px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.781);
   color: #333;
   border-radius: 15px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -48,6 +43,8 @@
   width: 90px;
   height: 90px;
   object-fit: contain;
+  /* 날씨가 화장할 때(배경색이 하늘색일 때) 구름 아이콘이 잘 안보여서 그림자 추가*/
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));   
 }
 
 .forecast-description {

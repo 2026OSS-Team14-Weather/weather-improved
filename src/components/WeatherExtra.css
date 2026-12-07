@@ -8,3 +8,11 @@
     margin-top : 80px;
     justify-content: center;
 }
+
+@media (max-width: 767px) {
+  .weather-bottom {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 40px;
+  }
+}

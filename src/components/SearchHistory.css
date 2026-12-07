@@ -1,17 +1,21 @@
 .search-history {
   min-width: 0;
-  text-align: center;
-  white-space: nowrap;
-  overflow-x: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
 }
 
 .search-history p {
+  width: 100%;
+  text-align: center;
   color: aliceblue;
   margin-bottom: 5px;
 }
 
 .search-history button {
-  margin-right: 6px;
   padding: 4px 8px;
   font-size: 14px;
+  white-space: nowrap;
 }
