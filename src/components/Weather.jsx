@@ -188,14 +188,14 @@ const Weather = () => {
                 className="weather-icon"
               />
               <div className="details">
-                <div className="col">
+                <div className="weather-detail-col">
                   <img src={humidity_icon} alt="humidity" />
                   <div>
                     <p>{weatherData.main.humidity}%</p>
                     <p>습도</p>
                   </div>
                 </div>
-                <div className="col">
+                <div className="weather-detail-col">
                   <img src={wind_icon} alt="wind" />
                   <div>
                     <p>{Math.round(weatherData.wind.speed)} km/h</p>

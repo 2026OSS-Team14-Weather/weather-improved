@@ -1,5 +1,8 @@
 .search-history {
+  min-width: 0;
   text-align: center;
+  white-space: nowrap;
+  overflow-x: auto;
 }
 
 .search-history p {
@@ -10,4 +13,5 @@
 .search-history button {
   margin-right: 6px;
   padding: 4px 8px;
+  font-size: 14px;
 }
