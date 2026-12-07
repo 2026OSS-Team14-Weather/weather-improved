@@ -91,8 +91,7 @@ const Forecast = ({ forecastData }) => {
 
   return (    // Forecast 함수 담당
     <div className="forecast">
-      <h2>다음 5일</h2>
-      <p className="forecast-subtitle">5일 예보</p>
+      <h2>5일 예보</h2>
 
       <div className="forecast-cards">
         {five_day_forecast.map((item, index) => { 

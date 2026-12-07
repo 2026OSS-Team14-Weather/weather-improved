@@ -32,6 +32,7 @@
   color: #fff;
   background: #2e2e38;
   font-size: 18px;
+  min-width: 0;
 }
 
 .search-bar img {
@@ -80,7 +81,7 @@
 }
 
 .weather-body {
-  display : flex;
+  display: flex;
   gap: 32px;
   margin-top: 20px;
 }
@@ -90,7 +91,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding : 10px;
+  padding: 10px;
 }
 
 .weather-side {
@@ -98,16 +99,17 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding : 10px;
+  padding: 10px;
 }
 
 .weather-page {
   width: 100%;
-  height : 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background-color 0.6s;
+  position: relative;
 }
 
 .top-bar {
@@ -126,38 +128,139 @@
 }
 
 .first-title {
-  color : white;
+  color: white;
   text-align: center;
   font-size: 30px;
 }
 
 .first-desc {
-  font-size : 13px;
-  color : lightgrey;
+  font-size: 13px;
+  color: lightgrey;
 }
 
 .name {
-  color : white;
+  color: white;
   font-family: 'Times New Roman', Times, serif;
-  margin-right : 10px;
+  white-space: nowrap;
+  margin: 0;
 }
 
-.backColor-default { 
-  background-color: #1e202b; 
-}   
+.backColor-default {
+  background-color: #1e202b;
+}
 
-.backColor-clear   { 
-  background-color: #57a1f7b0; 
-}   
+.backColor-clear {
+  background-color: #57a1f7b0;
+}
 
-.backColor-clouds  { 
-  background-color: #4a5568; 
-}   
+.backColor-clouds {
+  background-color: #4a5568;
+}
 
-.backColor-rain    { 
-  background-color: #2c3e50; 
-}  
+.backColor-rain {
+  background-color: #2c3e50;
+}
 
-.backColor-snow    { 
-  background-color: #5b7b9a; 
+.backColor-snow {
+  background-color: #5b7b9a;
+}
+
+.first-icon {
+  width: 20%;
+}
+
+.first-title {
+  max-width: 100%;
+}
+
+@media (max-width: 991px) {
+  .weather-page {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .top-bar {
+    position: static;
+    height: auto;
+    padding: 12px;
+  }
+
+  .search-bar {
+    grid-template-columns: minmax(0, 1fr) 40px;
+    padding: 0;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .search-bar .search-history {
+    grid-column: 1 / -1;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+
+  .weather {
+    max-width: 100%;
+  }
+
+  .first-title {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .weather-detail-col p {
+    font-size: 14px;
+  }
+
+  .name {
+    font-size: 24px;
+  }
+
+  .weather-body {
+    flex-direction: column-reverse;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .weather-main {
+    margin: 20px 0;
+  }
+
+  .weather-side {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .weather {
+    padding: 20px 15px;
+  }
+
+  .city {
+    font-size: 32px;
+  }
+
+  .temperature {
+    font-size: 36px;
+  }
+
+  .first-icon {
+    width: 25%;
+  }
+
+  .first-title {
+    font-size: 25px;
+  }
+
+  .details {
+    gap: 20px;
+  }
+
+  .weather-detail-col p {
+    white-space: nowrap;
+  }
 }
