@@ -173,6 +173,36 @@
   max-width: 100%;
 }
 
+.weather-detail-col .wind_speed {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.weather-detail-col .wind-none {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.weather-detail-col .wind-light {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.weather-detail-col .wind-moderate {
+  background-color: #fff0c2;
+  color: #92400e;
+}
+
+.weather-detail-col .wind-strong {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
 @media (max-width: 991px) {
   .weather-page {
     flex-direction: column;

@@ -73,6 +73,22 @@ const Weather = () => {
     return weatherIcons[iconCode] || clear_icon;
   };
 
+  // 바람 세기 문구
+  const getWindDescription = (wind_speed) => {
+    if (wind_speed < 0.3) return "바람 없음";
+    else if (wind_speed < 5.5) return "약한 바람";
+    else if (wind_speed < 10.8) return "다소 강한 바람";
+    else return "매우 강한 바람";
+  };
+
+  // 풍속에 따른 배지 스타일
+  const getWindClass = (wind_speed) => {
+    if (wind_speed < 0.3) return "wind-none";
+    else if (wind_speed < 5.5) return "wind-light";
+    else if (wind_speed < 10.8) return "wind-moderate";
+    else return "wind-strong";
+  };
+
   const handleSearch = async (clicked_city = null) => {
     let city;
 
@@ -130,6 +146,14 @@ const Weather = () => {
     setSearchHistory([]);
   };
 
+  // 'Weather App'을 클릭하면 메인 화면으로 돌아옴
+  const handleHome = () => {
+    setWeatherData(null);
+    setForecastData(null);
+    setError("");
+    cityInputRef.current.value = "";
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       handleSearch();
@@ -147,11 +171,11 @@ const Weather = () => {
     <div className={`weather-page backColor-${mainColor}`}>
       <div className="top-bar">
         <div className="search-bar">
-          <h1 className="name">Weather App</h1>
+          <h1 className="name" style={{ cursor: "pointer" }} onClick={handleHome}>Weather App</h1>
           <input
             ref={cityInputRef}
             type="text"
-            placeholder="Search"
+            placeholder="도시를 검색하세요"
             onKeyDown={handleKeyDown}
           />
           <img
@@ -201,8 +225,10 @@ const Weather = () => {
                 <div className="weather-detail-col">
                   <img src={wind_icon} alt="wind" />
                   <div>
-                    <p>{Math.round(weatherData.wind.speed)} km/h</p>
-                    <p>풍속</p>
+                    <p>풍속: {Math.round(weatherData.wind.speed * 3.6)} km/h</p>
+                    <p className={`wind_speed ${getWindClass(weatherData.wind.speed)}`}>
+                      {getWindDescription(weatherData.wind.speed)}
+                    </p>
                   </div>
                 </div>
               </div>
