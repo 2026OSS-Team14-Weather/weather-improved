@@ -1,6 +1,6 @@
 .forecast {
   width: 100%;
-  padding: 50px 20px;
+  padding: 150px 20px;
   text-align: center;
   box-sizing: border-box;
   color: white;
@@ -62,4 +62,10 @@
   font-size: 15px;
   color: #5688bd;
   margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .forecast {
+    padding: 80px 20px;   
+  }
 }
