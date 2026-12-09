@@ -21,6 +21,7 @@ const Weather = () => {
   const [weatherData, setWeatherData] = useState(null);
   const [forecastData, setForecastData] = useState(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [searchHistory, setSearchHistory] = useState(
     () => {
       const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
@@ -89,19 +90,40 @@ const Weather = () => {
     else return "wind-strong";
   };
 
-  const handleSearch = async (clicked_city = null) => {
-    let city;
+  const handleSearch = async (clicked_city = null, lat = null, lon = null) => {
+    if (loading) return;
 
-    if (typeof clicked_city === "string") city = clicked_city;    // 검색 기록에서 도시를 클릭했을 경우
-    else city = cityInputRef.current.value.trim();   // 검색창에 직접 도시를 입력했을 경우
+    let query;
 
-    if (!city) {
-      alert("Enter city name");
-      return;
+    // 현재 위치 기반 검색
+    if (lat !== null && lon !== null) {
+      query = `lat=${lat}&lon=${lon}`;
+    }
+    // 도시 이름 기반 검색
+    else {
+      let city;
+
+      if (typeof clicked_city === "string") {
+        city = clicked_city;
+      } else {
+        city = cityInputRef.current.value.trim();
+      }
+
+      if (!city) {
+        alert("도시 이름을 입력해 주세요.");
+        return;
+      }
+
+      query = `q=${encodeURIComponent(city)}`;
     }
 
+    setLoading(true);
+    setError("");
+    setWeatherData(null);
+    setForecastData(null);
+
     try {   // 현재 날씨 API 요청
-      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${api_key}`;
+      const url = `https://api.openweathermap.org/data/2.5/weather?${query}&units=metric&appid=${api_key}`;
       const res = await fetch(url);
       const data = await res.json();
       console.log(data);
@@ -111,7 +133,7 @@ const Weather = () => {
         setError("");
 
         // 5일 예보 API 요청
-        const forecast_url = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&appid=${api_key}`;
+        const forecast_url = `https://api.openweathermap.org/data/2.5/forecast?${query}&units=metric&appid=${api_key}`;
         const forecast_res = await fetch(forecast_url);
         const forecast_data = await forecast_res.json();
 
@@ -138,7 +160,33 @@ const Weather = () => {
       setWeatherData(null);
       setForecastData(null);
       setError("연결 오류");
+    } finally {
+      setLoading(false);
     }
+  };
+
+  // 현재 위치 기반 날씨 검색
+  const handleCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      alert("현재 브라우저는 위치 정보 기능을 지원하지 않습니다.");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        handleSearch(null, lat, lon);
+      },
+      (error) => {
+        alert("현재 위치를 가져올 수 없습니다. 위치 접근 권한을 확인해 주세요.");
+        console.error(error);
+      },
+      {
+        timeout: 10000
+      }
+    );
   };
 
   // 검색 기록 삭제
@@ -178,12 +226,30 @@ const Weather = () => {
             placeholder="도시를 검색하세요"
             onKeyDown={handleKeyDown}
           />
-          <img
-            src={search_icon}
-            alt="search"
-            onClick={handleSearch}
-            style={{ cursor: "pointer" }}
-          />
+          <button
+            type="button"
+            className="search-btn"
+            onClick={() => handleSearch()}
+            title="도시 검색"
+            aria-label="도시 검색"
+            disabled={loading}
+          >
+            <i className="bi bi-search"></i>
+          </button>
+
+          {/* 현재 위치 검색 버튼 추가 */}
+          <button
+            type="button"
+            className="location-btn"
+            onClick={handleCurrentLocation}
+            title="현재 위치 날씨 검색"
+            aria-label="현재 위치 날씨 검색"
+            disabled={loading}
+          >
+            <i className="bi bi-geo-alt"></i>
+            현 위치
+          </button>
+
           <SearchHistory
             searchHistory={searchHistory}
             onSearch={handleSearch}
@@ -194,7 +260,20 @@ const Weather = () => {
 
       <ErrorMessage error={error}></ErrorMessage>
 
-      {!weatherData && !error && (
+      {loading && (
+        <div className="loading-container">
+          <div
+            className="spinner-border text-warning"
+            role="status"
+            aria-label="날씨 정보 로딩 중"
+          ></div>
+
+          <p>날씨 정보를 불러오는 중...</p>
+          <span>잠시만 기다려 주세요.</span>
+        </div>
+      )}
+
+      {!loading && !weatherData && !error && (
         <div className="first-title">
           <img className="first-icon" src={weatherIcons["01d"]} />
           <img className="first-icon" src={weatherIcons["03d"]} />
@@ -205,7 +284,7 @@ const Weather = () => {
         </div>
       )}
 
-      {weatherData && (
+      {!loading && weatherData && (
         <div className="weather">
           <div className="weather-body">
             <div className="weather-main">
@@ -235,7 +314,13 @@ const Weather = () => {
             </div>
             <div className="weather-side">
               <p className="city">{weatherData.name}, {weatherData.sys.country}</p>
-              <p className="temperature">{Math.round(weatherData.main.temp)}°C</p>
+              <p className="temperature">
+                {Math.round(weatherData.main.temp)}°C
+              </p>
+
+              <p className="feels-like">
+                체감온도 {Math.round(weatherData.main.feels_like)}°C
+              </p>
               <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
             </div>
           </div>

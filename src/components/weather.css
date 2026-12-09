@@ -14,7 +14,7 @@
 
 .search-bar {
   display: grid;
-  grid-template-columns: max-content 300px 40px minmax(0, 1fr);
+  grid-template-columns: max-content 300px 40px max-content minmax(0, 1fr);
   align-items: center;
   gap: 12px;
 
@@ -35,12 +35,25 @@
   min-width: 0;
 }
 
-.search-bar img {
+.search-btn {
   width: 40px;
-  padding: 8px;
+  height: 40px;
+  border: none;
   border-radius: 50%;
-  background: #f5ba13;
+  background-color: #f5ba13;
+  color: #2e2e38;
+  font-size: 20px;
   cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+  background-color: #ffcf40;
 }
 
 .weather-icon {
@@ -51,7 +64,7 @@
   font-size: 48px;
   font-weight: 600;
   color: #fff;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
 }
 
 .city {
@@ -203,6 +216,72 @@
   color: #b91c1c;
 }
 
+
+.feels-like {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.location-btn {
+  width: auto;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 40px;
+  background-color: #fff;
+  color: #35465f;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.location-btn i {
+  font-size: 18px;
+}
+
+.location-btn:hover {
+  background-color: #dbeafe;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+}
+
+.loading-container .spinner-border {
+  width: 48px;
+  height: 48px;
+}
+
+.loading-container p {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.loading-container span {
+  font-size: 14px;
+  color: lightgrey;
+}
+
+.search-btn:disabled, .location-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (max-width: 991px) {
   .weather-page {
     flex-direction: column;
@@ -216,7 +295,7 @@
   }
 
   .search-bar {
-    grid-template-columns: minmax(0, 1fr) 40px;
+    grid-template-columns: minmax(0, 1fr) 40px max-content;
     padding: 0;
   }
 
