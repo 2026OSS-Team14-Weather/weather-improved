@@ -17,6 +17,11 @@ import search_icon from "../assets/search.png";
 import snow_icon from "../assets/snow.png";
 import wind_icon from "../assets/wind.png";
 
+// 국가 코드 한글화 -> JS에서 기본적으로 제공
+const countryNames = new Intl.DisplayNames(["ko"], {
+  type: "region"
+});
+
 const Weather = () => {
   const cityInputRef = useRef(null);
   const [weatherData, setWeatherData] = useState(null);
@@ -29,7 +34,11 @@ const Weather = () => {
     () => {
       const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
 
-      return getSearchHistory ? JSON.parse(getSearchHistory) : [];   // 검색 기록이 있으면 데이터를 배열로 변환, 없으면 빈 배열 사용
+      if (!getSearchHistory) return [];    // 검색 기록이 없으면 빈 배열 사용
+
+      const history = JSON.parse(getSearchHistory);
+
+      return history.filter(city => typeof city === "object" && city !== null);
     }
   );
 
@@ -40,10 +49,10 @@ const Weather = () => {
     "01n": clear_icon,
     "02d": cloud_icon,
     "02n": cloud_icon,
-    "03d": drizzle_icon,
-    "03n": drizzle_icon,
-    "04d": drizzle_icon,
-    "04n": drizzle_icon,
+    "03d": cloud_icon,
+    "03n": cloud_icon,
+    "04d": cloud_icon,
+    "04n": cloud_icon,
     "09d": rain_icon,
     "09n": rain_icon,
     "10d": rain_icon,
@@ -93,19 +102,54 @@ const Weather = () => {
     else return "wind-strong";
   };
 
+  // 위도와 경도를 이용한 도시 이름 한글화 -> OpenWeatherMap의 Geocoding API 사용
+  const get_korean_city_name = async (lat, lon, originalName) => {
+    try {
+      const geo_url = `https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${api_key}`;
+
+      const geo_res = await fetch(geo_url);
+
+      if (!geo_res.ok) return originalName;
+
+      const geo_data = await geo_res.json();
+
+      console.log("Geocoding 데이터:", geo_data);
+
+      return geo_data[0]?.local_names?.ko || originalName;    // ? -> 해당 속성이 존재하지 않아도 오류가 발생하지 않도록 처리함
+    }
+    catch (err) {
+      console.error("지역 이름 조회 실패:", err);
+      return originalName;
+    }
+  };
+
+  // 도시 이름을 위도와 경도로 변환 -> 한글로 검색해도 검색되도록 (get_korean_city_name을 반대로)
+  const get_city_coordinates = async (city) => {
+    const geo_url = `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(city)}&limit=1&appid=${api_key}`;
+
+    const geo_res = await fetch(geo_url);
+
+    if (!geo_res.ok) {
+      throw new Error(`Geocoding API 오류: ${geo_res.status}`);
+    }
+
+    const geo_data = await geo_res.json();
+
+    console.log("Direct Geocoding 데이터:", geo_data);
+
+    if (geo_data.length === 0) return null;
+
+    return geo_data[0];
+  };
+
   const handleSearch = async (clicked_city = null, lat = null, lon = null) => {
     if (loading || (locating && lat === null)) return;
 
     let query;
+    let city;
 
-    // 현재 위치 기반 검색
-    if (lat !== null && lon !== null) {
-      query = `lat=${lat}&lon=${lon}`;
-    }
-    // 도시 이름 기반 검색
-    else {
-      let city;
-
+    // 도시 이름 기반 검색일 경우 검색어 확인
+    if (lat === null || lon === null) {
       if (typeof clicked_city === "string") {
         city = clicked_city;
       } else {
@@ -116,8 +160,6 @@ const Weather = () => {
         alert("도시 이름을 입력해 주세요.");
         return;
       }
-
-      query = `q=${encodeURIComponent(city)}`;
     }
 
     setLoading(true);
@@ -125,14 +167,41 @@ const Weather = () => {
     setWeatherData(null);
     setForecastData(null);
 
-    try {   // 현재 날씨 API 요청
+    try {
+      // 현재 위치 또는 검색 기록 기반 검색
+      if (lat !== null && lon !== null) {
+        query = `lat=${lat}&lon=${lon}`;
+      }
+      // 도시 이름 기반 검색
+      else {
+        const geo_data = await get_city_coordinates(city);
+
+        if (!geo_data) {
+          setError("404");
+          return;
+        }
+
+        query = `lat=${geo_data.lat}&lon=${geo_data.lon}`;
+      }
+
+      // 현재 날씨 API 요청
       const url = `https://api.openweathermap.org/data/2.5/weather?${query}&units=metric&appid=${api_key}`;
       const res = await fetch(url);
       const data = await res.json();
       console.log(data);
 
       if (data.cod === 200) {
-        setWeatherData(data);
+        const koreanName = await get_korean_city_name(
+          data.coord.lat,
+          data.coord.lon,
+          data.name
+        );
+
+        setWeatherData({
+          ...data,
+          koreanName: koreanName
+        });
+
         setError("");
 
         // 5일 예보 API 요청
@@ -150,7 +219,17 @@ const Weather = () => {
 
         setSearchHistory(
           prev => [
-            data.name, ...prev.filter(getSearchHistory => getSearchHistory.toLowerCase() !== data.name.toLowerCase())
+            {
+              name: data.name,
+              koreanName: koreanName,
+              country: data.sys.country,
+              lat: data.coord.lat,
+              lon: data.coord.lon
+            },
+            ...prev.filter(city =>
+              city.koreanName.toLowerCase() !== koreanName.toLowerCase() ||
+              city.country !== data.sys.country
+            )
           ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
         );
       }
@@ -334,7 +413,9 @@ const Weather = () => {
               </div>
             </div>
             <div className="weather-side">
-              <p className="city">{weatherData.name}, {weatherData.sys.country}</p>
+              <p className="city">
+                {weatherData.koreanName}, {weatherData.sys.country ? countryNames.of(weatherData.sys.country) : ""}
+              </p>
               <p className="temperature">
                 {Math.round(weatherData.main.temp)}°C
               </p>

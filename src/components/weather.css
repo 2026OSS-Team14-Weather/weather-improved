@@ -70,6 +70,12 @@
 .city {
   font-size: 50px;
   color: #fff;
+  
+  /* 1. 공간이 충분하면 도시 이름과 국가를 한 줄로 출력 */
+  /* 2. 공간이 부족하면 국가를 줄바꿈 */
+  /* 3. 국가 자체가 영역보다 길면 예외적으로 단어를 쪼개서 줄바꿈 */
+  word-break: keep-all;   
+  overflow-wrap: normal;  
 }
 
 .details {
