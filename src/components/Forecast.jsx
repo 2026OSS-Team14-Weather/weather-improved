@@ -1,4 +1,5 @@
 import "./Forecast.css";
+import getWeatherDescription from "./weatherDescription";
 
 const Forecast = ({ forecastData }) => {
   if (forecastData === null) return null;
@@ -49,23 +50,7 @@ const Forecast = ({ forecastData }) => {
     });
 
     const weather_Id = selected_forecast.weather[0].id;
-    let weather_des = "";
-
-    // lang=kr로 하면 번역이 어색해서 직접 지정
-    if (weather_Id === 800) weather_des = "맑음";
-    else if (weather_Id === 801) weather_des = "구름 조금";
-    else if (weather_Id === 802) weather_des = "구름 있음";
-    else if (weather_Id === 803) weather_des = "대체로 흐림";
-    else if (weather_Id === 804) weather_des = "흐림";
-    else if (weather_Id === 500) weather_des = "가벼운 비";
-    else if (weather_Id === 501) weather_des = "비";
-    else if (weather_Id === 502) weather_des = "많은 비";
-    else if (weather_Id >= 200 && weather_Id < 300) weather_des = "천둥 번개";
-    else if (weather_Id >= 300 && weather_Id < 400) weather_des = "이슬비";
-    else if (weather_Id >= 500 && weather_Id < 600) weather_des = "비";
-    else if (weather_Id >= 600 && weather_Id < 700) weather_des = "눈";
-    else if (weather_Id >= 700 && weather_Id < 800) weather_des = "안개, 먼지 등";
-    else weather_des = selected_forecast.weather[0].description;
+    const weather_des = getWeatherDescription(selected_forecast.weather[0]);
 
     dailyForecast.push({
       date: date,

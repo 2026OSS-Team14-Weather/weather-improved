@@ -277,9 +277,24 @@
   color: lightgrey;
 }
 
-.search-btn:disabled, .location-btn:disabled {
+.search-btn:disabled,
+.location-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.weather-description {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+
+  padding: 6px 24px;
+  border-radius: 30px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  margin: 0 0 20px;
+  text-align: center;
 }
 
 @media (max-width: 991px) {
@@ -371,5 +386,11 @@
 
   .weather-detail-col p {
     white-space: nowrap;
+  }
+
+  .weather-description {
+    font-size: 16px;
+    padding: 5px 18px;
+    margin-bottom: 15px;
   }
 }

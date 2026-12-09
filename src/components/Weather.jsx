@@ -5,6 +5,7 @@ import SearchHistory from "./SearchHistory.jsx";
 import WeatherComment from "./WeatherComment.jsx";
 import WeatherExtra from "./WeatherExtra.jsx";
 import Forecast from "./Forecast";
+import getWeatherDescription from "./weatherDescription";
 
 // Import icons
 import clear_icon from "../assets/clear.png";
@@ -22,6 +23,8 @@ const Weather = () => {
   const [forecastData, setForecastData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const isLoading = loading || locating;
   const [searchHistory, setSearchHistory] = useState(
     () => {
       const getSearchHistory = localStorage.getItem("searchHistory");   // 이전 검색 기록 가져오기
@@ -91,7 +94,7 @@ const Weather = () => {
   };
 
   const handleSearch = async (clicked_city = null, lat = null, lon = null) => {
-    if (loading) return;
+    if (loading || (locating && lat === null)) return;
 
     let query;
 
@@ -167,19 +170,26 @@ const Weather = () => {
 
   // 현재 위치 기반 날씨 검색
   const handleCurrentLocation = () => {
+    if (isLoading) return;
+
     if (!navigator.geolocation) {
       alert("현재 브라우저는 위치 정보 기능을 지원하지 않습니다.");
       return;
     }
+
+    setLocating(true);
+    setError("");
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
 
+        setLocating(false);
         handleSearch(null, lat, lon);
       },
       (error) => {
+        setLocating(false);
         alert("현재 위치를 가져올 수 없습니다. 위치 접근 권한을 확인해 주세요.");
         console.error(error);
       },
@@ -232,7 +242,7 @@ const Weather = () => {
             onClick={() => handleSearch()}
             title="도시 검색"
             aria-label="도시 검색"
-            disabled={loading}
+            disabled={isLoading}
           >
             <i className="bi bi-search"></i>
           </button>
@@ -244,7 +254,7 @@ const Weather = () => {
             onClick={handleCurrentLocation}
             title="현재 위치 날씨 검색"
             aria-label="현재 위치 날씨 검색"
-            disabled={loading}
+            disabled={isLoading}
           >
             <i className="bi bi-geo-alt"></i>
             현 위치
@@ -260,20 +270,25 @@ const Weather = () => {
 
       <ErrorMessage error={error}></ErrorMessage>
 
-      {loading && (
+      {isLoading && (
         <div className="loading-container">
           <div
             className="spinner-border text-warning"
             role="status"
-            aria-label="날씨 정보 로딩 중"
+            aria-label="정보 로딩 중"
           ></div>
 
-          <p>날씨 정보를 불러오는 중...</p>
+          <p>
+            {locating
+              ? "현재 위치를 확인하는 중..."
+              : "날씨 정보를 불러오는 중..."}
+          </p>
+
           <span>잠시만 기다려 주세요.</span>
         </div>
       )}
 
-      {!loading && !weatherData && !error && (
+      {!isLoading && !weatherData && !error && (
         <div className="first-title">
           <img className="first-icon" src={weatherIcons["01d"]} />
           <img className="first-icon" src={weatherIcons["03d"]} />
@@ -284,7 +299,7 @@ const Weather = () => {
         </div>
       )}
 
-      {!loading && weatherData && (
+      {!isLoading && weatherData && (
         <div className="weather">
           <div className="weather-body">
             <div className="weather-main">
@@ -293,6 +308,12 @@ const Weather = () => {
                 alt="weather icon"
                 className="weather-icon"
               />
+
+              {/* 현재 날씨 상태 표시 */}
+              <p className="weather-description">
+                {getWeatherDescription(weatherData.weather[0])}
+              </p>
+
               <div className="details">
                 <div className="weather-detail-col">
                   <img src={humidity_icon} alt="humidity" />
