@@ -1,6 +1,3 @@
-**Deployment:** [Vercel URL](https://weather-improved.vercel.app/)
-
-
 # Weather App 🌤️
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -10,99 +7,98 @@
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![OpenWeatherMap](https://img.shields.io/badge/API-OpenWeatherMap-FF6B00?style=for-the-badge&logo=cloud&logoColor=white)
 
-A modern, responsive weather application built with React and Vite that provides real-time weather information for any city worldwide.
+React와 Vite로 만든 날씨 앱입니다. 오픈소스 [Weather App] (https://github.com/Praneeth860/Weather-App-reactjs-js)을 기반으로 도시 검색(한글), 현재 위치 검색, 5일 예보, 옷차림 추천, Responsive Web 등의 기능을 추가하고 UI를 개선했습니다. 
+
+**Deployment:** [Vercel URL](https://weather-improved.vercel.app/)
 
 ---
-## ✨ Features
+## ✨ 주요 기능
 
-- 🌍 **Real-time Weather Data**: Get current weather conditions for any city
-- 🎨 **Beautiful UI**: Clean, modern interface with smooth transitions
-- 🌦️ **Weather Icons**: Dynamic weather icons that change based on current conditions
-- 📊 **Detailed Information**: Temperature, humidity, and wind speed data
+### 원본 프로젝트의 기능
+- 🌍 도시 이름으로 현재 날씨 조회
+- 🌦️ 날씨 상태에 따라 바뀌는 아이콘
+- 📊 기온, 습도, 풍속 표시
 
-
-## 📸 Screenshots
-<img width="1920" height="925" alt="Screenshot 2025-07-15 221318" src="https://github.com/user-attachments/assets/64732dab-f816-4a59-96f9-6ef78c7b527a" />
-
-<img width="1920" height="929" alt="Screenshot 2025-07-15 150058" src="https://github.com/user-attachments/assets/4fac5975-19ff-4188-b912-5bb8e59ca85b" />
-
-The app displays:
-- 🌡️ Current temperature in Celsius
-- 🏙️ City name
-- 🌤️ Weather icon based on conditions
-- 💧 Humidity percentage
-- 💨 Wind speed in km/h
+### 이번 프로젝트에서 추가·개선한 기능
+- 🔎 **한글 도시 검색**: 도시를 좌표로 변환해 검색하고, 결과의 도시·국가 이름도 한글로 표시
+- 📍 **현재 위치 날씨**: `현 위치` 버튼으로 브라우저 위치 정보를 이용해 도시 검색
+- 🕘 **최근 검색 기록**: 최대 5개를 저장(`localStorage`)하고, 클릭해서 다시 검색하거나 한 번에 삭제
+- 📅 **5일 예보**: 날짜별 대표 아이콘, 날씨 설명, 최고/최저 기온
+- 🌡️ **체감온도와 옷차림 추천**: 체감온도 구간에 따른 옷차림 안내와, 비·눈일 때 추가 안내
+- 💨 **풍속 안내**: 풍속(km/h)과 함께 `약한 바람`, `다소 강한 바람` 등 단계별 배지
+- 🌅 **일출/일몰, 기압**: 검색한 도시의 현지 시간 기준으로 표시
+- 🎨 **날씨별 배경색**: 맑음, 흐림, 비, 눈 등에 따라 배경 색상이 부드럽게 전환
+- ⏳ **로딩 표시와 오류 안내**: 검색 중 스피너, 잘못된 도시나 연결 오류 시 안내 메시지
+- 🏠 **제목 클릭 시 첫 화면으로 이동**
+- 📱 **반응형 레이아웃**: 데스크탑, 태블릿, 모바일 화면에 맞춰 배치가 바뀜
+- ✨ **스크롤 효과**: 태블릿 이상에서 5일 예보가 스크롤에 따라 흐릿했다가 선명해짐
 
 ## 🛠️ Tech Stack
 
-- ⚛️ **React 19.1.0** – Frontend framework  
-- ⚡ **Vite** – Build tool and development server  
-- 📜 **JavaScript (ES6+)** – Core programming language for app logic  
-- 🧱 **HTML5** – Semantic markup structure  
-- 🎨 **CSS3** – Styling with modern layouts and smooth transitions
-- 🌐 **OpenWeatherMap API** – Weather data source  
+- ⚛️ **React 19.1.0** – UI 라이브러리 
+- ⚡ **Vite** – 빌드 도구 및 개발 서버 
+- 📜 **JavaScript (ES6+)**  
+- 🧱 **HTML5** 
+- 🎨 **CSS3** 
+- 🌐 **OpenWeatherMap API** – 현재 날씨, 5일 예보, Geocoding
+- ▲ **Vercel** – 배포
 
 ## 📋 Prerequisites
 
-Before running this application, make sure you have:
-
-- 📦 Node.js (version 14 or higher)
-- 🔧 npm or yarn package manager
-- 🔑 An API key from [OpenWeatherMap](https://openweathermap.org/api)
+- 📦 Node.js 
+- 🔧 npm 
+- 🔑 API 키 [OpenWeatherMap](https://openweathermap.org/api)
 
 ## 🚀 Installation
 
-1. **📥 Clone the repository**
+1. **📥 저장소 Clone**
    ```bash
-   git clone <repository-url>
-   cd weather-app
+   git clone https://github.com/2026OSS-Team14-Weather/weather-improved.git
+   cd weather-improved
    ```
 
-2. **📦 Install dependencies**
+2. **📦 의존성 설치**
    ```bash
    npm install
    ```
 
-3. **⚙️ Set up environment variables**
-   Create a `.env` file in the root directory and add your OpenWeatherMap API key:
+3. **⚙️ 환경 변수 설정**
+   프로젝트 root에 `.env` 파일을 만들고 OpenWeatherMap API 키를 입력합니다.
    ```
    VITE_API_KEY=your_openweathermap_api_key_here
    ```
 
-4. **▶️ Start the development server**
+4. **▶️ 개발 서버 실행**
    ```bash
    npm run dev
    ```
 
-5. **🌐 Open your browser**
-   Navigate to `http://localhost:5173` to view the application
+5. **🌐 브라우저에서 확인**
+   `http://localhost:5173`로 접속합니다.
 
 ## 🔑 API Key Setup
 
-1. 🌐 Visit [OpenWeatherMap](https://openweathermap.org/api)
-2. 📝 Sign up for a free account
-3. 🔑 Generate an API key
-4. ⚙️ Add the key to your `.env` file as shown above
+1. 🌐 [OpenWeatherMap](https://openweathermap.org/api) 접속
+2. 📝 무료 계정 가입
+3. 🔑 API 키 발급
+4. ⚙️ 위의 `.env` 파일에 키를 추가
 
 ## 📜 Available Scripts
 
-- `npm run dev` - 🚀 Start development server
-- `npm run build` - 📦 Build for production
-- `npm run preview` - 👀 Preview production build
+- `npm run dev` - 🚀 개발 서버 실행
+- `npm run build` - 📦 배포용 빌드
+- `npm run preview` - 👀 빌드 결과 미리보기
 
 ## 🎯 Usage
 
-1. 🔍 **Search for a city**: Type the city name in the search bar
-2. 📊 **Get weather data**: Press Enter or click the search icon
-3. 👀 **View results**: The app will display current weather conditions including:
-   - 🌡️ Temperature
-   - 🌤️ Weather icon
-   - 💧 Humidity
-   - 💨 Wind speed
+1. 🔍 검색창에 도시 이름(한글 또는 영문)을 입력하고 Enter 또는 검색 버튼을 누릅니다.
+2. 📍 `현 위치` 버튼을 누르면 현재 위치의 날씨를 볼 수 있습니다.
+3. 🕘 `최근 검색`의 도시를 누르면 다시 검색하고, `기록 삭제`로 한 번에 지울 수 있습니다.
+4. 📅 아래로 스크롤하면 5일 예보를 볼 수 있습니다.
+5. 🏠 상단의 `Weather App` 제목을 누르면 첫 화면으로 돌아갑니다.
 
 ## 🌈 Weather Icons
 
-The app includes icons for various weather conditions:
 - ☀️ Clear sky (day/night)
 - ☁️ Clouds
 - 🌦️ Drizzle
@@ -112,38 +108,21 @@ The app includes icons for various weather conditions:
 
 ## ⚠️ Error Handling
 
-The application includes basic error handling for:
-- ❌ Invalid city names (404 responses)
-- 🔍 Empty search queries
-- ⚡ Basic fetch failures
-- 💬 User-friendly error messages via alerts
-
-## 🤝 Contributing
-
-1. 🍴 Fork the repository
-2. 🌟 Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. 💾 Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. 📤 Push to the branch (`git push origin feature/amazing-feature`)
-5. 🔀 Open a Pull Request
+- ❌ 존재하지 않는 도시(404) 혹은 API 키 오류(401) 안내
+- 🔍 빈 검색어 입력 시 안내
+- 📍 위치 권한이 거부되었거나 위치를 가져올 수 없을 때 안내
+- ⚡ 네트워크 오류 시 안내 메시지
 
 ## 📄 License
 
-This project is open source and available under the [MIT License](LICENSE).
+이 프로젝트는 [MIT License]로 공개된 오픈소스입니다. (원본 저작권: Praneeth Medicharla)
 
 ## 🙏 Acknowledgments
 
-- 🌐 Weather data provided by [OpenWeatherMap](https://openweathermap.org/)
-- 🎥 This project is based on the weather app tutorial by the [GreatStack YouTube channel](https://www.youtube.com/@GreatStackDev). 
-
-## ☕ Support
-
-If you find this project useful, consider showing your support:
-
-- If you encounter any issues or have questions, please open an issue on the GitHub repository.
-- ⭐ Star the repository on [GitHub](https://github.com/Praneeth860/Weather-App-reactjs-js)
-
-- [![Buy Me A Coffee](https://img.shields.io/badge/-Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/Praneeth_Medicharla)
+- 🌐 날씨 데이터: [OpenWeatherMap](https://openweathermap.org/)
+- 🧱 UI 컴포넌트와 아이콘: [Bootstrap]
+- 🎥 이 프로젝트는 [GreatStack YouTube 채널](https://www.youtube.com/@GreatStackDev)의 날씨 앱 튜토리얼을 기반으로 한 원본 프로젝트 [Praneeth860/Weather-App-reactjs-js](https://github.com/Praneeth860/Weather-App-reactjs-js)를 개선한 것입니다.
 
 ---
 
-**⚠️ Note**: Remember to keep your API key secure and never commit it to version control. The `.env` file is already included in `.gitignore` for security.
+**⚠️ Note**: API 키는 외부에 공개되지 않도록 관리하세요. `.env` 파일은 `.gitignore`에 포함되어 있습니다.
