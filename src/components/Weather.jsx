@@ -312,7 +312,7 @@ const Weather = () => {
           <input
             ref={cityInputRef}
             type="text"
-            placeholder="도시를 검색하세요"
+            placeholder="지역명을 입력하세요"
             onKeyDown={handleKeyDown}
           />
           <button
