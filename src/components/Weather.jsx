@@ -312,7 +312,7 @@ const Weather = () => {
           <input
             ref={cityInputRef}
             type="text"
-            placeholder="도시를 검색하세요"
+            placeholder="지역명을 입력하세요"
             onKeyDown={handleKeyDown}
           />
           <button
@@ -411,6 +411,9 @@ const Weather = () => {
                   </div>
                 </div>
               </div>
+              <div className="comment-mobile">
+                <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
+              </div>
             </div>
             <div className="weather-side">
               <p className="city">
@@ -423,7 +426,9 @@ const Weather = () => {
               <p className="feels-like">
                 체감온도 {Math.round(weatherData.main.feels_like)}°C
               </p>
-              <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
+              <div className = "comment-desktop">
+                <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
+              </div>
             </div>
           </div>
           <WeatherExtra sunrise={weatherData.sys.sunrise} sunset={weatherData.sys.sunset} pressure={weatherData.main.pressure} timezone={weatherData.timezone} />
