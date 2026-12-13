@@ -337,7 +337,7 @@
     max-width: 100%;
   }
 
-  .first-title {
+  .first-title, .error-box, .loading-container {
     margin-block : auto;
     padding-block : 24px;
   }
