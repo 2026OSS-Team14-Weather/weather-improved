@@ -298,6 +298,13 @@ const Weather = () => {
     setSearchHistory([]);
   };
 
+  // 개별 검색 기록 삭제
+  const handleDeleteHistory = (selected_city) => {
+    setSearchHistory(prev =>
+      prev.filter(city => city !== selected_city)
+    );
+  };
+
   // 'Weather App'을 클릭하면 메인 화면으로 돌아옴
   const handleHome = () => {
     setWeatherData(null);
@@ -358,6 +365,7 @@ const Weather = () => {
             searchHistory={searchHistory}
             onSearch={handleSearch}
             onClear={handleClearHistory}
+            onDelete={handleDeleteHistory}
           />
         </div>
       </div>

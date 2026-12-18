@@ -19,3 +19,14 @@
   font-size: 14px;
   white-space: nowrap;
 }
+
+.history-delete-btn {
+  font-size: 10px;
+  padding: 4px 7px;
+  color: #777;
+}
+
+.history-delete-btn:hover {
+  background-color: #dc3545;
+  color: white;
+}
