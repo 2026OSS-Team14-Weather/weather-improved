@@ -9,7 +9,7 @@ export default function SearchHistory({ searchHistory, onSearch, onClear }) {
         <button
           className="btn btn-light btn-sm"
           key={`${city.lat},${city.lon}`}
-          onClick={() => onSearch(null, city.lat, city.lon)}
+          onClick={() => onSearch(null, city.lat, city.lon, city.koreanName)}
         >
           {city.koreanName}
         </button>

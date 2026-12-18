@@ -142,11 +142,12 @@ const Weather = () => {
     return geo_data[0];
   };
 
-  const handleSearch = async (clicked_city = null, lat = null, lon = null) => {
+  const handleSearch = async (clicked_city = null, lat = null, lon = null, savedName = null) => {
     if (loading || (locating && lat === null)) return;
 
     let query;
     let city;
+    let searchedName = savedName;
 
     // 도시 이름 기반 검색일 경우 검색어 확인
     if (lat === null || lon === null) {
@@ -182,6 +183,9 @@ const Weather = () => {
         }
 
         query = `lat=${geo_data.lat}&lon=${geo_data.lon}`;
+
+        // 검색된 지역의 이름 저장
+        searchedName = geo_data.local_names?.ko || geo_data.name;
       }
 
       // 현재 날씨 API 요청
@@ -191,11 +195,15 @@ const Weather = () => {
       console.log(data);
 
       if (data.cod === 200) {
-        const koreanName = await get_korean_city_name(
-          data.coord.lat,
-          data.coord.lon,
-          data.name
-        );
+        let koreanName = searchedName;
+
+        if (koreanName === null) {
+          koreanName = await get_korean_city_name(
+            data.coord.lat,
+            data.coord.lon,
+            data.name
+          );
+        }
 
         setWeatherData({
           ...data,
@@ -226,10 +234,17 @@ const Weather = () => {
               lat: data.coord.lat,
               lon: data.coord.lon
             },
-            ...prev.filter(city =>
-              city.koreanName.toLowerCase() !== koreanName.toLowerCase() ||
-              city.country !== data.sys.country
-            )
+            ...prev.filter(city => {
+              const sameName =
+                city.koreanName.toLowerCase() === koreanName.toLowerCase() &&
+                city.country === data.sys.country;
+
+              const sameLocation =
+                city.lat === data.coord.lat &&
+                city.lon === data.coord.lon;
+
+              return !sameName && !sameLocation;
+            })
           ].slice(0, 5)   // 검색 기록은 최대 5개까지만 저장
         );
       }
@@ -426,7 +441,7 @@ const Weather = () => {
               <p className="feels-like">
                 체감온도 {Math.round(weatherData.main.feels_like)}°C
               </p>
-              <div className = "comment-desktop">
+              <div className="comment-desktop">
                 <WeatherComment feelsLike={weatherData.main.feels_like} main={weatherData.weather[0].main} />
               </div>
             </div>
