@@ -7,7 +7,7 @@
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![OpenWeatherMap](https://img.shields.io/badge/API-OpenWeatherMap-FF6B00?style=for-the-badge&logo=cloud&logoColor=white)
 
-React와 Vite로 만든 날씨 앱입니다. 오픈소스 [Weather App] (https://github.com/Praneeth860/Weather-App-reactjs-js)을 기반으로 도시 검색(한글), 현재 위치 검색, 5일 예보, 옷차림 추천, Responsive Web 등의 기능을 추가하고 UI를 개선했습니다. 
+React와 Vite로 만든 날씨 앱입니다. 오픈소스 [Weather App](https://github.com/Praneeth860/Weather-App-reactjs-js) 을 기반으로 도시 검색(한글), 현재 위치 검색, 5일 예보, 옷차림 추천, Responsive Web 등의 기능을 추가하고 UI를 개선했습니다. 
 
 **Deployment:** [Vercel URL](https://weather-improved.vercel.app/)
 
