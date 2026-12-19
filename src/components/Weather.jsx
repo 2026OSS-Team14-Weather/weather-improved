@@ -130,7 +130,9 @@ const Weather = () => {
     const geo_res = await fetch(geo_url);
 
     if (!geo_res.ok) {
-      throw new Error(`Geocoding API 오류: ${geo_res.status}`);
+      const apiError = new Error("Geocoding API 오류");
+      apiError.status = geo_res.status;
+      throw apiError;
     }
 
     const geo_data = await geo_res.json();
@@ -256,7 +258,10 @@ const Weather = () => {
     } catch (err) {
       setWeatherData(null);
       setForecastData(null);
-      setError("연결 오류");
+
+      if (err.status !== undefined)   setError(String(err.status));
+      else  setError("연결 오류");
+      
     } finally {
       setLoading(false);
     }
